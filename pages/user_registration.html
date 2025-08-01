@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account - MindSpace</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmindspace2060back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-background to-secondary-50">
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 opacity-30">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-100/20 via-transparent to-secondary-100/20"></div>
+        <div class="absolute top-0 left-0 w-full h-full">
+            <svg class="w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" class="text-primary-200"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-xl flex items-center justify-center shadow-soft">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-inter font-semibold text-text-primary">MindSpace</h1>
+                    <p class="text-sm text-text-secondary">Mental Health Support</p>
+                </div>
+            </div>
+
+            <!-- Sign In Link -->
+            <div class="flex items-center space-x-4">
+                <span class="text-sm text-text-secondary hidden sm:inline">Already have an account?</span>
+                <a href="user_login.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-colors duration-200 flex items-center space-x-1">
+                    <span>Sign In</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 px-4 pb-12">
+        <div class="max-w-md mx-auto">
+            <!-- Registration Form Container -->
+            <div class="backdrop-blur-soft rounded-soft-2xl border border-white/20 shadow-floating p-8 mb-8">
+                <!-- Form Header -->
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-soft-xl mx-auto mb-4 flex items-center justify-center shadow-soft">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-inter font-semibold text-text-primary mb-2">Create Your Account</h2>
+                    <p class="text-text-secondary text-sm">Join a supportive community focused on your mental wellness</p>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="registrationForm" class="space-y-6">
+                    <!-- Email Field -->
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-text-primary">Email Address</label>
+                        <div class="relative">
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-white/70 border border-border rounded-soft focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-text-primary placeholder-text-secondary/60" placeholder="your.email@university.edu" />
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <svg class="w-5 h-5 text-text-secondary/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-xs text-text-secondary">We'll use your university email to verify your student status</p>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="space-y-2">
+                        <label for="password" class="block text-sm font-medium text-text-primary">Password</label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" required class="w-full px-4 py-3 bg-white/70 border border-border rounded-soft focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-text-primary placeholder-text-secondary/60" placeholder="Create a strong password" />
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <svg class="w-5 h-5 text-text-secondary/60 hover:text-text-secondary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Password Strength Indicator -->
+                        <div class="space-y-1">
+                            <div class="flex space-x-1">
+                                <div class="h-1 flex-1 bg-border rounded-full">
+                                    <div id="strength-bar" class="h-full bg-error rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <p id="strength-text" class="text-xs text-text-secondary">Password strength will appear here</p>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="space-y-2">
+                        <label for="confirmPassword" class="block text-sm font-medium text-text-primary">Confirm Password</label>
+                        <div class="relative">
+                            <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full px-4 py-3 bg-white/70 border border-border rounded-soft focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-text-primary placeholder-text-secondary/60" placeholder="Confirm your password" />
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <svg id="match-icon" class="w-5 h-5 text-text-secondary/40 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p id="match-text" class="text-xs text-text-secondary hidden">Passwords match!</p>
+                    </div>
+
+                    <!-- University Selection -->
+                    <div class="space-y-2">
+                        <label for="university" class="block text-sm font-medium text-text-primary">University</label>
+                        <select id="university" name="university" required class="w-full px-4 py-3 bg-white/70 border border-border rounded-soft focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-text-primary">
+                            <option value>Select your university</option>
+                            <option value="stanford">Stanford University</option>
+                            <option value="mit">Massachusetts Institute of Technology</option>
+                            <option value="berkeley">UC Berkeley</option>
+                            <option value="harvard">Harvard University</option>
+                            <option value="caltech">California Institute of Technology</option>
+                            <option value="princeton">Princeton University</option>
+                            <option value="yale">Yale University</option>
+                            <option value="columbia">Columbia University</option>
+                            <option value="other">Other University</option>
+                        </select>
+                    </div>
+
+                    <!-- Optional Demographics -->
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-sm font-medium text-text-primary">Optional: Help us personalize your experience</span>
+                        </div>
+
+                        <!-- Academic Year -->
+                        <div class="space-y-2">
+                            <label for="academicYear" class="block text-sm font-medium text-text-secondary">Academic Year</label>
+                            <select id="academicYear" name="academicYear" class="w-full px-4 py-3 bg-white/70 border border-border rounded-soft focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-text-primary">
+                                <option value>Select year (optional)</option>
+                                <option value="freshman">Freshman</option>
+                                <option value="sophomore">Sophomore</option>
+                                <option value="junior">Junior</option>
+                                <option value="senior">Senior</option>
+                                <option value="graduate">Graduate Student</option>
+                                <option value="phd">PhD Student</option>
+                            </select>
+                        </div>
+
+                        <!-- Field of Study -->
+                        <div class="space-y-2">
+                            <label for="fieldOfStudy" class="block text-sm font-medium text-text-secondary">Field of Study</label>
+                            <select id="fieldOfStudy" name="fieldOfStudy" class="w-full px-4 py-3 bg-white/70 border border-border rounded-soft focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-text-primary">
+                                <option value>Select field (optional)</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="computer-science">Computer Science</option>
+                                <option value="medicine">Medicine</option>
+                                <option value="business">Business</option>
+                                <option value="psychology">Psychology</option>
+                                <option value="liberal-arts">Liberal Arts</option>
+                                <option value="sciences">Natural Sciences</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Privacy -->
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" id="terms" name="terms" required class="mt-1 w-4 h-4 text-primary-600 bg-white border-border rounded focus:ring-primary-500 focus:ring-2" />
+                            <label for="terms" class="text-sm text-text-secondary leading-relaxed">
+                                I agree to the <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-700 underline">Terms of Service</a> 
+                                and <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-700 underline">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" id="anonymous" name="anonymous" class="mt-1 w-4 h-4 text-primary-600 bg-white border-border rounded focus:ring-primary-500 focus:ring-2" />
+                            <label for="anonymous" class="text-sm text-text-secondary leading-relaxed">
+                                I understand that I can share experiences anonymously and my privacy is protected
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-medium py-3 px-6 rounded-soft transition-all duration-200 shadow-soft hover:shadow-floating disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2">
+                        <span id="submitText">Create Account</span>
+                        <svg id="submitIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                        <svg id="loadingIcon" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Alternative Sign In -->
+                    <div class="text-center">
+                        <p class="text-sm text-text-secondary">
+                            Already have an account? 
+                            <a href="user_login.html" class="text-primary-600 hover:text-primary-700 font-medium transition-colors duration-200">Sign in instead</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Privacy Assurance -->
+            <div class="backdrop-blur-soft rounded-soft-xl border border-white/20 shadow-soft p-6 mb-6">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-secondary-100 rounded-soft flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-text-primary mb-2">Your Privacy is Protected</h3>
+                        <ul class="text-sm text-text-secondary space-y-1">
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>Anonymous posting capabilities</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>End-to-end encrypted conversations</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>HIPAA-compliant data protection</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Signals -->
+            <div class="flex items-center justify-center space-x-6 text-xs text-text-secondary">
+                <div class="flex items-center space-x-1">
+                    <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <span>SSL Secured</span>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <svg class="w-4 h-4 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Licensed Counselors</span>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <svg class="w-4 h-4 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                    <span>Student Trusted</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript for Form Interactions -->
+    <script>
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const password = document.getElementById('password');
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            
+            // Toggle icon
+            this.innerHTML = type === 'password' ? 
+                '<svg class="w-5 h-5 text-text-secondary/60 hover:text-text-secondary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>' :
+                '<svg class="w-5 h-5 text-text-secondary/60 hover:text-text-secondary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"/></svg>';
+        });
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('strength-bar');
+            const strengthText = document.getElementById('strength-text');
+            
+            let strength = 0;
+            let feedback = '';
+            
+            if (password.length >= 8) strength += 25;
+            if (/[a-z]/.test(password)) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            
+            if (strength === 0) {
+                feedback = 'Enter a password';
+                strengthBar.className = 'h-full bg-border rounded-full transition-all duration-300';
+            } else if (strength <= 25) {
+                feedback = 'Weak password';
+                strengthBar.className = 'h-full bg-error rounded-full transition-all duration-300';
+            } else if (strength <= 50) {
+                feedback = 'Fair password';
+                strengthBar.className = 'h-full bg-warning rounded-full transition-all duration-300';
+            } else if (strength <= 75) {
+                feedback = 'Good password';
+                strengthBar.className = 'h-full bg-accent-500 rounded-full transition-all duration-300';
+            } else {
+                feedback = 'Strong password';
+                strengthBar.className = 'h-full bg-success rounded-full transition-all duration-300';
+            }
+            
+            strengthBar.style.width = strength + '%';
+            strengthText.textContent = feedback;
+        });
+
+        // Password confirmation checker
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const matchIcon = document.getElementById('match-icon');
+            const matchText = document.getElementById('match-text');
+            
+            if (confirmPassword && password === confirmPassword) {
+                matchIcon.classList.remove('hidden', 'text-text-secondary/40');
+                matchIcon.classList.add('text-success');
+                matchText.classList.remove('hidden');
+                matchText.textContent = 'Passwords match!';
+                matchText.className = 'text-xs text-success';
+            } else if (confirmPassword) {
+                matchIcon.classList.add('hidden');
+                matchText.classList.remove('hidden');
+                matchText.textContent = 'Passwords do not match';
+                matchText.className = 'text-xs text-error';
+            } else {
+                matchIcon.classList.add('hidden');
+                matchText.classList.add('hidden');
+            }
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitIcon = document.getElementById('submitIcon');
+            const loadingIcon = document.getElementById('loadingIcon');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.textContent = 'Creating Account...';
+            submitIcon.classList.add('hidden');
+            loadingIcon.classList.remove('hidden');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Redirect to dashboard on success
+                window.location.href = 'student_dashboard.html';
+            }, 2000);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace Authentication Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 MindSpace Authentication Test</h1>
+        
+        <div class="section">
+            <h2>📡 Server Status</h2>
+            <button onclick="checkHealth()">Check Server Health</button>
+            <div id="healthResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>📝 User Registration</h2>
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" id="regName" value="Test Student" />
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="regEmail" value="test@student.com" />
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="regPassword" value="password123" />
+            </div>
+            <div class="form-group">
+                <label>Role:</label>
+                <select id="regRole">
+                    <option value="student">Student</option>
+                    <option value="counselor">Counselor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>University:</label>
+                <input type="text" id="regUniversity" value="Test University" />
+            </div>
+            <button onclick="registerUser()">Register User</button>
+            <div id="registerResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>🔐 User Login</h2>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="loginEmail" value="test@student.com" />
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="loginPassword" value="password123" />
+            </div>
+            <button onclick="loginUser()">Login</button>
+            <button onclick="loginWrongPassword()">Test Wrong Password</button>
+            <div id="loginResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>🛡️ Protected Route Test</h2>
+            <button onclick="testProtectedRoute()">Test with Token</button>
+            <button onclick="testWithoutToken()">Test without Token</button>
+            <div id="protectedResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let authToken = null;
+
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `result ${type}`;
+            element.style.display = 'block';
+        }
+
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                showResult('healthResult', JSON.stringify(data, null, 2), 'success');
+            } catch (error) {
+                showResult('healthResult', `Error: ${error.message}\n\nMake sure the backend server is running on http://localhost:5000`, 'error');
+            }
+        }
+
+        async function registerUser() {
+            const userData = {
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                password: document.getElementById('regPassword').value,
+                role: document.getElementById('regRole').value,
+                university: document.getElementById('regUniversity').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    authToken = data.token;
+                    showResult('registerResult', `✅ Registration successful!\n\nUser: ${data.user.name}\nEmail: ${data.user.email}\nRole: ${data.user.role}\nToken: ${data.token.substring(0, 20)}...`, 'success');
+                } else {
+                    showResult('registerResult', `❌ Registration failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResult('registerResult', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loginUser() {
+            const loginData = {
+                email: document.getElementById('loginEmail').value,
+                password: document.getElementById('loginPassword').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(loginData)
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    authToken = data.token;
+                    showResult('loginResult', `✅ Login successful!\n\nUser: ${data.user.name}\nEmail: ${data.user.email}\nLast Login: ${data.user.lastLogin}\nToken: ${data.token.substring(0, 20)}...`, 'success');
+                } else {
+                    showResult('loginResult', `❌ Login failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResult('loginResult', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loginWrongPassword() {
+            const loginData = {
+                email: document.getElementById('loginEmail').value,
+                password: 'wrongpassword'
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(loginData)
+                });
+
+                const data = await response.json();
+                
+                if (!data.success) {
+                    showResult('loginResult', `✅ Correctly rejected wrong password!\n\nMessage: ${data.message}`, 'success');
+                } else {
+                    showResult('loginResult', `❌ Should have rejected wrong password!`, 'error');
+                }
+            } catch (error) {
+                showResult('loginResult', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testProtectedRoute() {
+            if (!authToken) {
+                showResult('protectedResult', '❌ No token available. Please login first.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('protectedResult', `✅ Protected route accessible!\n\nUser Data:\n${JSON.stringify(data.user, null, 2)}`, 'success');
+                } else {
+                    showResult('protectedResult', `❌ Protected route failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResult('protectedResult', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testWithoutToken() {
+            try {
+                const response = await fetch(`${API_BASE}/auth/me`);
+                const data = await response.json();
+                
+                if (!data.success) {
+                    showResult('protectedResult', `✅ Correctly rejected request without token!\n\nMessage: ${data.message}`, 'success');
+                } else {
+                    showResult('protectedResult', `❌ Should have rejected request without token!`, 'error');
+                }
+            } catch (error) {
+                showResult('protectedResult', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Auto-check health on page load
+        window.onload = function() {
+            setTimeout(checkHealth, 1000);
+        };
+    </script>
+</body>
+</html>

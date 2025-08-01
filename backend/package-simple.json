@@ -1,0 +1,29 @@
+{
+  "name": "mindspace-backend-simple",
+  "version": "1.0.0",
+  "description": "Simple Backend for MindSpace Mental Health Platform (File-based Auth)",
+  "main": "simpleServer.js",
+  "scripts": {
+    "start": "node simpleServer.js",
+    "dev": "node simpleServer.js",
+    "simple": "node simpleServer.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "express-rate-limit": "^6.10.0",
+    "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "express-validator": "^7.0.1"
+  },
+  "keywords": ["mental-health", "authentication", "express", "nodejs"],
+  "author": "MindSpace Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
